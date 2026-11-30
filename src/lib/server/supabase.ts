@@ -1,5 +1,5 @@
 // src/lib/server/supabase.ts
-// Client serveur uniquement (clé service_role). Ne jamais importer côté navigateur.
+// Client serveur uniquement (clé secret). Ne jamais importer côté navigateur.
 
 import { createClient } from '@supabase/supabase-js';
 import { env } from '$env/dynamic/private';
@@ -22,10 +22,10 @@ let client: ReturnType<typeof createClient> | null = null;
 
 export function supabase() {
 	if (!client) {
-		if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
-			throw new Error('SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY manquants');
+		if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY) {
+			throw new Error('SUPABASE_URL / SUPABASE_SECRET_KEY manquants');
 		}
-		client = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+		client = createClient(env.SUPABASE_URL, env.SUPABASE_SECRET_KEY, {
 			auth: { persistSession: false, autoRefreshToken: false }
 		});
 	}

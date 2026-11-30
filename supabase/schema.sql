@@ -26,5 +26,5 @@ create unique index if not exists participations_name_day
 create index if not exists participations_day_idx
 	on public.participations (participation_day, id);
 
--- Aucun accès public : seul le serveur (clé service_role) lit et écrit.
+-- Aucun accès public : seul le serveur (clé secret) lit et écrit.
 alter table public.participations enable row level security;
