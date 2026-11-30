@@ -2,25 +2,16 @@
 
 import { DateTime } from 'luxon';
 import type { GameState } from '$lib/types/game.types';
+import { GAME_END, GAME_START, GAME_ZONE } from '$lib/config/game';
 
 export const gameService = {
-	getGameState(): GameState {
-		const startDate = DateTime.fromISO('2025-12-15T00:00:01', {
-			zone: 'Europe/Paris',
-			locale: 'fr'
-		});
-		const endDate = DateTime.fromISO('2026-03-15T23:59:59', {
-			zone: 'Europe/Paris',
-			locale: 'fr'
-		});
-		const now = DateTime.now().setZone('Europe/Paris').setLocale('fr');
+	getGameState(now: DateTime = DateTime.now()): GameState {
+		const startDate = DateTime.fromISO(GAME_START, { zone: GAME_ZONE });
+		const endDate = DateTime.fromISO(GAME_END, { zone: GAME_ZONE });
+		const current = now.setZone(GAME_ZONE);
 
-		if (now < startDate) {
-			return 'not_started';
-		} else if (now > endDate) {
-			return 'ended';
-		}
-
+		if (current < startDate) return 'not_started';
+		if (current > endDate) return 'ended';
 		return 'active';
 	}
 };

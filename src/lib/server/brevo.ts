@@ -1,9 +1,31 @@
-// src/routes/api/send-confirmation-email/+server.ts
+// src/lib/server/brevo.ts
+// Email de confirmation envoyé après une participation enregistrée.
 
-import { json } from '@sveltejs/kit';
-import type { RequestHandler } from './$types';
-import { BREVO_API_KEY } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 import { PUBLIC_SITE_URL } from '$env/static/public';
+
+/**
+ * Pièce jointe : déposer le PDF dans src/lib/server/email/ (un seul fichier).
+ * Il est embarqué dans le build, donc l'envoi ne dépend d'aucune URL publique.
+ * Tant que le dossier est vide, l'email part sans pièce jointe.
+ */
+const pdfFiles = import.meta.glob('./email/*.pdf', {
+	query: '?inline',
+	import: 'default',
+	eager: true
+}) as Record<string, string>;
+
+function getAttachment() {
+	const entry = Object.entries(pdfFiles)[0];
+	if (!entry) return undefined;
+	const [path, dataUrl] = entry;
+	return [
+		{
+			name: path.split('/').pop() as string,
+			content: dataUrl.slice(dataUrl.indexOf(',') + 1)
+		}
+	];
+}
 
 function generateEmailHTML(): string {
 	return `
@@ -221,55 +243,28 @@ function generateEmailHTML(): string {
 	`;
 }
 
-export const POST: RequestHandler = async ({ request }) => {
-	try {
-		const { email, firstName } = await request.json();
-
-		if (!email || !firstName) {
-			return json({ message: 'Données manquantes' }, { status: 400 });
-		}
-
-		const htmlContent = generateEmailHTML();
-
-		const headers = {
-			'api-key': BREVO_API_KEY,
+export async function sendConfirmationEmail(email: string, firstName: string): Promise<void> {
+	const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+		method: 'POST',
+		headers: {
+			'api-key': env.BREVO_API_KEY ?? '',
 			accept: 'application/json',
 			'content-type': 'application/json'
-		};
-
-		const dataMail = {
+		},
+		body: JSON.stringify({
 			sender: {
 				name: 'Whaou! & Le Ster',
 				email: 'noreply@jeu-chandeleur-lester-whaou.fr'
 			},
-			to: [
-				{
-					email: email,
-					name: firstName
-				}
-			],
+			to: [{ email, name: firstName }],
 			replyTo: { email: 'whaoulester-chandeleur@tmsw.com' },
 			subject: 'Jeu « Goûter la Chandeleur » : Votre participation est enregistrée',
-			htmlContent: htmlContent
-		};
+			htmlContent: generateEmailHTML(),
+			attachment: getAttachment()
+		})
+	});
 
-		const response = await fetch('https://api.brevo.com/v3/smtp/email', {
-			method: 'POST',
-			body: JSON.stringify(dataMail),
-			headers
-		});
-
-		if (!response.ok) {
-			const errorData = await response.json();
-			console.error('Erreur Brevo:', errorData);
-			throw new Error("Erreur lors de l'envoi de l'email");
-		}
-
-		const result = await response.json();
-
-		return json({ success: true });
-	} catch (error) {
-		console.error('💥 Erreur envoi email:', error);
-		return json({ message: "Erreur lors de l'envoi de l'email" }, { status: 500 });
+	if (!response.ok) {
+		throw new Error(`Brevo ${response.status}: ${(await response.text()).slice(0, 500)}`);
 	}
-};
+}

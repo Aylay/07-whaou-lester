@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { validationService } from '$lib/services/validation.service';
 	import { gameStore } from '$lib/stores/game.store';
+	import { compressImage } from '$lib/utils/compress-image';
 	import type { FormData, FormErrors } from '$lib/types/form.types';
 
 	import Info from '$lib/assets/Info.svelte';
@@ -50,65 +51,29 @@
 		isSubmitting = true;
 
 		try {
-			// 1. Validation côté serveur
-			const validateResponse = await fetch('/api/players/validate', {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json'
-				},
-				body: JSON.stringify({
-					email: formData.email,
-					firstName: formData.firstName,
-					lastName: formData.lastName
-				})
-			});
-
-			const validateResult = await validateResponse.json();
-
-			if (!validateResult.valid) {
-				errors.global = validateResult.error || 'Validation échouée';
-				return;
-			}
-
-			// 2. Créer le Player dans Strapi
 			const data = new FormData();
 			data.append('firstName', formData.firstName);
 			data.append('lastName', formData.lastName);
 			data.append('email', formData.email);
 			data.append('eanCode', formData.eanCode);
+			data.append('rgpd', String(formData.rgpd));
+			data.append('acceptReglement', String(formData.acceptReglement));
+			data.append('age', String(formData.age));
 
 			if (formData.receiptFile) {
-				data.append('receiptFile', formData.receiptFile);
+				data.append('receiptFile', await compressImage(formData.receiptFile));
 			}
 
-			const createResponse = await fetch('/api/players/create', {
+			// Un seul appel : anti-bot, contrôles, enregistrement, preuve et email côté serveur
+			const response = await fetch('/api/participate', {
 				method: 'POST',
 				body: data
 			});
 
-			if (!createResponse.ok) {
-				const errorData = await createResponse.json();
-				throw new Error(errorData.message || 'Erreur lors de la création du joueur');
-			}
-
-			// 3. TODO: Envoyer le mail au Player
-			try {
-				const emailResponse = await fetch('/api/send-confirmation-email', {
-					method: 'POST',
-					headers: {
-						'Content-Type': 'application/json'
-					},
-					body: JSON.stringify({
-						email: formData.email,
-						firstName: formData.firstName
-					})
-				});
-
-				if (!emailResponse.ok) {
-					console.error('Erreur envoi email (non bloquant)');
-				}
-			} catch (emailError) {
-				console.error('Erreur envoi email:', emailError);
+			if (!response.ok) {
+				const result = await response.json().catch(() => ({}));
+				errors.global = result.message || 'Une erreur est survenue. Veuillez réessayer.';
+				return;
 			}
 
 			window.scrollTo({ top: 0, behavior: 'smooth' });
