@@ -80,6 +80,37 @@
 				)} au {DateTime.fromISO(data.to).toFormat('dd/MM/yyyy')}
 			</p>
 
+			{#if data.canDelete}
+				<div class="mt-6 rounded-lg border border-red p-3 text-mention">
+					<p>
+						<strong class="font-extrabold">Préprod :</strong> la suppression est possible jusqu'au début
+						du jeu. Elle efface aussi les preuves sur R2, définitivement.
+					</p>
+					{#if form?.deleted !== undefined}
+						<p class="mt-1 font-extrabold">
+							{form.deleted} participation{form.deleted > 1 ? 's' : ''} supprimée{form.deleted > 1
+								? 's'
+								: ''}.
+						</p>
+					{/if}
+					{#if data.count > 0}
+						<form
+							method="POST"
+							action="?/deleteAll&from={data.from}&to={data.to}"
+							class="mt-2"
+							onsubmit={(e) => {
+								if (!confirm(`Supprimer les ${data.count} participations de la période ?`))
+									e.preventDefault();
+							}}
+						>
+							<button class="rounded-lg bg-red px-3 py-2 font-extrabold text-white">
+								Supprimer toute la période ({data.count})
+							</button>
+						</form>
+					{/if}
+				</div>
+			{/if}
+
 			{#if data.latest.length}
 				<p class="mt-6 text-mention">
 					{data.latest.length > 1 ? `Les ${data.latest.length} dernières` : 'La dernière'} de la période
@@ -95,6 +126,7 @@
 								<th class="p-2">Email</th>
 								<th class="p-2">EAN</th>
 								<th class="p-2">Preuve</th>
+								{#if data.canDelete}<th class="p-2"></th>{/if}
 							</tr>
 						</thead>
 						<tbody>
@@ -109,6 +141,25 @@
 										<a href={row.proof_url} target="_blank" rel="noopener" class="underline">Voir</a
 										>
 									</td>
+									{#if data.canDelete}
+										<td class="p-2">
+											<form
+												method="POST"
+												action="?/delete&from={data.from}&to={data.to}"
+												onsubmit={(e) => {
+													if (
+														!confirm(
+															`Supprimer la participation de ${row.first_name} ${row.last_name} ?`
+														)
+													)
+														e.preventDefault();
+												}}
+											>
+												<input type="hidden" name="id" value={row.id} />
+												<button class="text-red underline">Supprimer</button>
+											</form>
+										</td>
+									{/if}
 								</tr>
 							{/each}
 						</tbody>

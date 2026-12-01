@@ -4,6 +4,7 @@
 import { DateTime } from 'luxon';
 import { GAME_END, GAME_START, GAME_ZONE } from '$lib/config/game';
 import { supabase, TABLE, type Participation } from './supabase';
+import { deleteProof } from './r2';
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -83,4 +84,14 @@ export function toCsv(rows: Participation[]): string {
 			.join(';');
 	});
 	return '﻿' + [header.join(';'), ...lines].join('\r\n') + '\r\n';
+}
+
+/** Supprime des participations et leurs preuves sur R2. Renvoie le nombre de lignes supprimées. */
+export async function deleteParticipations(ids: number[]): Promise<number> {
+	if (!ids.length) return 0;
+	const { data, error } = await supabase().from(TABLE).delete().in('id', ids).select('proof_key');
+	if (error) throw error;
+	const rows = (data ?? []) as Pick<Participation, 'proof_key'>[];
+	await Promise.all(rows.map((r) => deleteProof(r.proof_key).catch(() => {})));
+	return rows.length;
 }
