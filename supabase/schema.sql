@@ -28,3 +28,7 @@ create index if not exists participations_day_idx
 
 -- Aucun accès public : seul le serveur (clé secret) lit et écrit.
 alter table public.participations enable row level security;
+
+-- Droits du serveur (clé secret = rôle service_role). Les projets Supabase récents ne les donnent
+-- plus automatiquement aux nouvelles tables.
+grant select, insert, delete on public.participations to service_role;
