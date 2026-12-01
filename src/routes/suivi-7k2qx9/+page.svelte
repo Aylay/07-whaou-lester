@@ -84,7 +84,7 @@
 				<div class="mt-6 rounded-lg border border-red p-3 text-mention">
 					<p>
 						<strong class="font-extrabold">Préprod :</strong> la suppression est possible jusqu'au début
-						du jeu. Elle efface aussi les preuves sur R2, définitivement.
+						du jeu. Les preuves sont aussi supprimées.
 					</p>
 					{#if form?.deleted !== undefined}
 						<p class="mt-1 font-extrabold">
