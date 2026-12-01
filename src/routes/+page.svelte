@@ -18,7 +18,8 @@
 			isMobile = true;
 		}
 
-		const state = gameService.getGameState();
+		const url = new URL(window.location.href);
+		const state = gameService.getPreviewState(url) ?? gameService.getGameState();
 		gameStore.setState(state);
 	});
 </script>

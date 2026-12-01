@@ -33,7 +33,7 @@ function text(form: FormData, key: string, max = 100): string {
 	return typeof value === 'string' ? value.trim().slice(0, max) : '';
 }
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, url }) => {
 	// 1. Anti-bot
 	// Mode Basic (gratuit). Les en-têtes sont passés explicitement : on n'est pas sur Next.js.
 	const verification = await checkBotId({
@@ -46,8 +46,8 @@ export const POST: RequestHandler = async ({ request }) => {
 		return json({ message: 'Accès refusé' }, { status: 403 });
 	}
 
-	// 2. Jeu ouvert ?
-	if (gameService.getGameState() !== 'active') {
+	// 2. Jeu ouvert ? (la préprod accepte les participations à toute date, pour les tests)
+	if (!gameService.isPreprod(url) && gameService.getGameState() !== 'active') {
 		return json({ message: "Le jeu n'est pas ouvert." }, { status: 403 });
 	}
 
