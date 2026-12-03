@@ -1,18 +1,20 @@
 <script lang="ts">
+	import { asset, resolve } from '$app/paths';
+
 	const links = [
 		{
 			title: 'Mentions légales',
-			href: '/mentions-legales',
+			href: resolve('/mentions-legales'),
 			blank: false
 		},
 		{
 			title: 'Règlement du jeu',
-			href: '/reglement.pdf',
+			href: asset('/reglement.pdf'),
 			blank: true
 		},
 		{
 			title: 'Politique de confidentialité',
-			href: '/politique-confidentialite',
+			href: resolve('/politique-confidentialite'),
 			blank: false
 		}
 	];
@@ -27,9 +29,15 @@
 				? 'before:absolute before:top-[10%] before:-left-6 before:h-4/5 before:w-[2px] before:bg-yellow'
 				: ''}"
 		>
-			<a href={link.href} class="text-p font-semibold hover:font-bold hover:underline">
+			<!-- eslint-disable svelte/no-navigation-without-resolve -- href déjà passé par resolve()/asset() dans links -->
+			<a
+				href={link.href}
+				target={link.blank ? '_blank' : undefined}
+				class="text-p font-semibold hover:font-bold hover:underline"
+			>
 				{link.title}
 			</a>
+			<!-- eslint-enable svelte/no-navigation-without-resolve -->
 		</p>
 	{/each}
 </footer>

@@ -86,6 +86,10 @@
 		@apply cursor-pointer rounded-[1.4rem] bg-brown px-3 py-2.5 font-coffee text-cta text-white uppercase transition-colors hover:bg-pink;
 	}
 
+	.cta.livret {
+		@apply hover:bg-yellow hover:text-pink;
+	}
+
 	.text-stroke-outside-4 {
 		text-stroke: 6px theme('colors.white');
 		-webkit-text-stroke: 6px theme('colors.white');

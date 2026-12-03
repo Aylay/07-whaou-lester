@@ -136,7 +136,7 @@ function generateEmailHTML(): string {
                           <tbody>
                             <tr>
                               <td style="width:600px;">
-                                <img alt="Goûtez la Changeleur" src="${PUBLIC_SITE_URL}/img/email/main.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="600" height="auto" />
+                                <img alt="Goûtez la Chandeleur" src="${PUBLIC_SITE_URL}/img/email/main.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="600" height="auto" />
                               </td>
                             </tr>
                           </tbody>
@@ -174,7 +174,25 @@ function generateEmailHTML(): string {
                     </tr>
                     <tr>
                       <td align="left" style="font-size:0px;padding:0 0 12px;word-break:break-word;">
-                        <div style="font-family:Tahoma, Arial, sans-serif;font-size:12px;line-height:18px;text-align:left;color:#000000;">Le tirage au sort aura lieu le 20 mars 2026 au plus tard, les gagnants seront contactés par e-mail pour la remise des gains.</div>
+                        <div style="font-family:Tahoma, Arial, sans-serif;font-size:12px;line-height:18px;text-align:left;color:#000000;">Le tirage au sort aura lieu le 22 mars 2027 au plus tard, les gagnants seront contactés par e-mail pour la remise des gains.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align="left" style="font-size:0px;padding:0 0 12px;word-break:break-word;">
+                        <div style="font-family:Tahoma, Arial, sans-serif;font-size:12px;line-height:18px;text-align:left;color:#000000;">N'oubliez pas de télécharger et d'imprimer votre livret de recettes gourmandes en cliquant sur le lien ci-dessous.</div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align="left" style="font-size:0px;padding:0 0 12px;word-break:break-word;">
+                        <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;">
+                          <tbody>
+                            <tr>
+                              <td align="center" bgcolor="#5B101B" role="presentation" style="border:none;border-radius:14px;cursor:auto;mso-padding-alt:6px 16px;background:#5B101B;" valign="middle">
+                                <a href="${PUBLIC_SITE_URL}/livret-chandeleur.pdf" style="display:inline-block;background:#5B101B;color:white;font-family:Helvetica;font-size:14px;font-weight:bold;line-height:120%;margin:0;text-decoration:none;text-transform:uppercase;padding:6px 16px;mso-padding-alt:0px;border-radius:14px;" target="_blank"> RECEVOIR MON LIVRET DE RECETTES </a>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </td>
                     </tr>
                     <tr>

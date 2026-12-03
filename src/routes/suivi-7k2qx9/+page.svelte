@@ -1,13 +1,9 @@
 <script lang="ts">
 	import { DateTime } from 'luxon';
-	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
-
-	const exportUrl = $derived(
-		data.authenticated ? `${page.url.pathname}/export?from=${data.from}&to=${data.to}` : ''
-	);
 
 	function formatDate(iso: string) {
 		return DateTime.fromISO(iso).setZone('Europe/Paris').toFormat('dd/MM/yyyy HH:mm');
@@ -66,11 +62,13 @@
 					/>
 				</label>
 				<button class="rounded-lg border border-brown px-3 py-2 font-extrabold">Filtrer</button>
+				<!-- eslint-disable svelte/no-navigation-without-resolve -- resolve() + query string, la règle ne lit pas les template literals -->
 				<a
-					href={exportUrl}
+					href={`${resolve('/suivi-7k2qx9/export')}?from=${data.from}&to=${data.to}`}
 					class="rounded-lg bg-brown px-3 py-2 font-extrabold text-white"
 					data-sveltekit-reload>Télécharger le CSV</a
 				>
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			</form>
 
 			<p class="mt-6">
@@ -138,6 +136,7 @@
 									<td class="p-2">{row.email}</td>
 									<td class="p-2">{row.ean_code}</td>
 									<td class="p-2">
+										<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- URL externe du stockage -->
 										<a href={row.proof_url} target="_blank" rel="noopener" class="underline">Voir</a
 										>
 									</td>

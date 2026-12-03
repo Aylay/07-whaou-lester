@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import { validationService } from '$lib/services/validation.service';
 	import { gameStore } from '$lib/stores/game.store';
 	import { compressImage } from '$lib/utils/compress-image';
@@ -134,8 +135,8 @@
 				bind:value={formData.receiptFile}
 				error={errors.receiptFile}
 			/>
-			<div class="mt-1 flex items-center justify-between">
-				<p class="text-mention font-medium text-brown">JPG / PNG / PDF - max. 4 Mo</p>
+			<div class="mt-1 flex items-start justify-between">
+				<p class="text-mention font-medium text-brown text-left">Formats acceptés : JPG, JPEG, PNG ou PDF.<br />Poids maximal : 10 Mo.</p>
 				<Info newClass="w-3 h-auto" />
 			</div>
 		</div>
@@ -143,7 +144,7 @@
 		<div class="flex flex-col gap-1">
 			<CheckboxField name="rgpd" bind:checked={formData.rgpd} error={errors.rgpd}>
 				J’accepte que mes données soient recueillies et conservées pour gérer ma participation au
-				Jeu*.
+				Jeu**.
 			</CheckboxField>
 			<CheckboxField
 				name="acceptReglement"
@@ -151,15 +152,15 @@
 				error={errors.acceptReglement}
 			>
 				J’ai lu et j’accepte le <a
-					href="/reglement.pdf"
+					href={asset('/reglement.pdf')}
 					title="Règlement du jeu"
 					class="font-extrabold underline"
 					target="_blank">règlement</a
-				> du Jeu*.
+				> du Jeu**.
 			</CheckboxField>
 			<CheckboxField name="age" bind:checked={formData.age} error={errors.age}>
 				Je certifie avoir plus de 18 ans ou avoir obtenu l’autorisation parentale pour participer à
-				ce Jeu*.
+				ce Jeu**.
 			</CheckboxField>
 		</div>
 		{#if errors.global}
@@ -177,7 +178,6 @@
 		gestion de l’offre.
 	</p>
 	<p class="text-center text-mention font-medium text-brown">
-		Le groupe Goûters Magiques traite les données recueillies sur la base de votre consentement pour
-		gérer votre participation à ce Jeu.
+		Le groupe Goûters Magiques traite les données recueillies sur la base de votre consentement pour gérer votre participation à ce Jeu.
 	</p>
 </div>

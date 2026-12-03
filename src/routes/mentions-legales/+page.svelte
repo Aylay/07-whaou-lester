@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import Arrow from '$lib/assets/Arrow.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import Header from '$lib/components/Header.svelte';
@@ -8,7 +9,7 @@
 
 <section class="bigContainer pt-3 pb-18">
 	<p class="flex">
-		<a href="/" class="flex items-center gap-4 text-p" title="Retour au jeu">
+		<a href={resolve('/')} class="flex items-center gap-4 text-p" title="Retour au jeu">
 			<Arrow newClass="w-5 h-auto" fill="#FECC00" />
 			<span class="text-p">Retour au jeu </span>
 		</a>

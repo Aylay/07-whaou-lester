@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
+	import type { Snippet } from 'svelte';
 
 	import Check from '$lib/assets/Check.svelte';
 
@@ -12,7 +13,7 @@
 		name: string;
 		checked: boolean;
 		error?: string;
-		children: any;
+		children: Snippet;
 	} = $props();
 
 	function handleChange() {

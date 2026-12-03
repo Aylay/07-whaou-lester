@@ -4,7 +4,7 @@
 </script>
 
 <div class="text-center">
-	<p class="bg-specific-brown py-2 text-h6m lg:text-h6">Du 15/12/2025 au 15/03/2026</p>
+	<p class="bg-specific-brown py-2 text-h6m lg:text-h6">Du 15/12/2026 au 15/03/2027</p>
 </div>
 <div class="mt-5 rounded-[1.6rem] bg-yellow pt-5.5 pb-4 text-center">
 	<span class="font-coffee text-h3m tracking-[1px] text-brown uppercase lg:text-h3">Le jeu de</span
@@ -26,7 +26,7 @@
 	rendez-vous sur <br />ce site à partir
 </p>
 <div class="text-center">
-	<p class="bg-specific-brown py-2 text-h5m lg:py-1 lg:text-h5">du 15 décembre 2025</p>
+	<p class="bg-specific-brown py-2 text-h5m lg:py-1 lg:text-h5">du 15 décembre 2026</p>
 </div>
 <p
 	class="mt-3 mb-8 text-center font-coffee text-h3m tracking-[1px] text-yellow uppercase lg:text-h3"
