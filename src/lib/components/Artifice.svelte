@@ -30,7 +30,7 @@
 
 <section class="fixed inset-x-0 top-[30.5dvh] z-0">
 	<div class="bigContainer flex gap-6">
-		<div class="flex-2 relative">
+		<div class="relative flex-2">
 			<img src="/img/crepes2.webp" alt="pancake" class="h-auto w-full" />
 			<Plane newClass="rotate-[14.31deg] w-[36.5%] right-[10%] -bottom-[18%] absolute" />
 		</div>

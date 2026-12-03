@@ -4,29 +4,6 @@
 import { env } from '$env/dynamic/private';
 import { PUBLIC_SITE_URL } from '$env/static/public';
 
-/**
- * Pièce jointe : déposer le PDF dans src/lib/server/email/ (un seul fichier).
- * Il est embarqué dans le build, donc l'envoi ne dépend d'aucune URL publique.
- * Tant que le dossier est vide, l'email part sans pièce jointe.
- */
-const pdfFiles = import.meta.glob('./email/*.pdf', {
-	query: '?inline',
-	import: 'default',
-	eager: true
-}) as Record<string, string>;
-
-function getAttachment() {
-	const entry = Object.entries(pdfFiles)[0];
-	if (!entry) return undefined;
-	const [path, dataUrl] = entry;
-	return [
-		{
-			name: path.split('/').pop() as string,
-			content: dataUrl.slice(dataUrl.indexOf(',') + 1)
-		}
-	];
-}
-
 function generateEmailHTML(): string {
 	return `
 <!doctype html>
@@ -277,8 +254,7 @@ export async function sendConfirmationEmail(email: string, firstName: string): P
 			to: [{ email, name: firstName }],
 			replyTo: { email: 'whaoulester-chandeleur@tmsw.com' },
 			subject: 'Jeu « Goûter la Chandeleur » : Votre participation est enregistrée',
-			htmlContent: generateEmailHTML(),
-			attachment: getAttachment()
+			htmlContent: generateEmailHTML()
 		})
 	});
 

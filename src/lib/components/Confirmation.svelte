@@ -20,11 +20,13 @@
 		>Whaou! et Le ster</span
 	>
 </div>
-<p class="mt-5 mb-2.5 text-center text-mention lg:text-p font-medium">
+<p class="mt-5 mb-2.5 text-center text-mention font-medium lg:text-p">
 	Pour télécharger votre livret de recettes, <br />cliquez sur le bouton ci-dessous
 </p>
 <p class="text-center">
-	<a href={asset('/reglement.pdf')} download class="cta block livret">Recevoir mon livret de recettes</a>
+	<a href={asset('/livret-chandeleur.pdf')} download class="cta livret block"
+		>Recevoir mon livret de recettes</a
+	>
 </p>
 <p
 	class="mt-8 mb-2 text-center font-coffee text-h7m tracking-[1px] text-white uppercase lg:text-h7"
@@ -38,7 +40,7 @@
 	et contactés par e-mail pour<br />
 	leur remettre leur cadeau !
 </p>
-<p class="mt-2 mb-8 text-center text-mention lg:text-p font-medium">
+<p class="mt-2 mb-8 text-center text-mention font-medium lg:text-p">
 	N’oubliez pas de conserver votre preuve d’achat, elle peut vous être demandée dans la cadre de la
 	gestion de l’offre.
 </p>

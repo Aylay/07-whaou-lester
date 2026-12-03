@@ -79,10 +79,7 @@ export const POST: RequestHandler = async ({ request, url }) => {
 		return json({ message: 'Vous devez accepter les conditions du jeu' }, { status: 400 });
 	}
 	if (!(file instanceof File) || file.size === 0 || file.size > PROOF_MAX_SIZE) {
-		return json(
-			{ message: "La preuve d'achat est manquante ou trop lourde (4 Mo max)" },
-			{ status: 400 }
-		);
+		return json({ message: "La preuve d'achat est manquante ou trop lourde" }, { status: 400 });
 	}
 
 	const bytes = new Uint8Array(await file.arrayBuffer());

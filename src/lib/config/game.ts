@@ -6,7 +6,14 @@ export const GAME_START = '2026-12-15T00:00:00';
 export const GAME_END = '2027-03-15T23:59:59';
 export const GAME_ZONE = 'Europe/Paris';
 
-/** Preuve d'achat : formats et taille max (avant compression côté navigateur). */
+/**
+ * Preuve d'achat.
+ * - Photos : jusqu'à 10 Mo, réduites dans le navigateur avant l'envoi (quelques centaines de Ko).
+ * - PDF : 4 Mo max, envoyés tels quels. Vercel refuse toute requête de plus de 4,5 Mo.
+ * - PROOF_MAX_SIZE : ce que le serveur accepte réellement (fichier reçu, après réduction).
+ */
+export const PROOF_IMAGE_MAX_SIZE = 10 * 1024 * 1024;
+export const PROOF_PDF_MAX_SIZE = 4 * 1024 * 1024;
 export const PROOF_MAX_SIZE = 4 * 1024 * 1024;
 export const PROOF_MIME_TYPES = ['image/jpeg', 'image/png', 'application/pdf'] as const;
 

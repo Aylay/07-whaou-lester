@@ -1,7 +1,7 @@
 // src/lib/services/validation.service.ts
 
 import type { FormData, FormErrors } from '$lib/types/form.types';
-import { VALID_EAN_CODES } from '$lib/config/game';
+import { PROOF_IMAGE_MAX_SIZE, PROOF_PDF_MAX_SIZE, VALID_EAN_CODES } from '$lib/config/game';
 
 export const validationService = {
 	validateForm(data: FormData): FormErrors {
@@ -39,7 +39,12 @@ export const validationService = {
 		if (!data.receiptFile) {
 			errors.receiptFile = "Le ticket d'achat est obligatoire";
 		} else if (!this.isValidImageFile(data.receiptFile)) {
-			errors.receiptFile = 'Le fichier doit être une image (JPG, PNG, PDF)';
+			errors.receiptFile = 'Le fichier doit être au format JPG, PNG ou PDF';
+		} else if (!this.isValidFileSize(data.receiptFile)) {
+			errors.receiptFile =
+				data.receiptFile.type === 'application/pdf'
+					? 'Le PDF ne doit pas dépasser 4 Mo'
+					: "L'image ne doit pas dépasser 10 Mo";
 		}
 
 		// RGPD
@@ -78,16 +83,11 @@ export const validationService = {
 
 	isValidImageFile(file: File): boolean {
 		const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
-		const maxSize = 4 * 1024 * 1024;
+		return validTypes.includes(file.type);
+	},
 
-		if (!validTypes.includes(file.type)) {
-			return false;
-		}
-
-		if (file.size > maxSize) {
-			return false;
-		}
-
-		return true;
+	isValidFileSize(file: File): boolean {
+		const max = file.type === 'application/pdf' ? PROOF_PDF_MAX_SIZE : PROOF_IMAGE_MAX_SIZE;
+		return file.size <= max;
 	}
 };

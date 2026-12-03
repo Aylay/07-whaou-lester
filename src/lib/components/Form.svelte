@@ -136,7 +136,9 @@
 				error={errors.receiptFile}
 			/>
 			<div class="mt-1 flex items-start justify-between">
-				<p class="text-mention font-medium text-brown text-left">Formats acceptés : JPG, JPEG, PNG ou PDF.<br />Poids maximal : 10 Mo.</p>
+				<p class="text-left text-mention font-medium text-brown">
+					Formats acceptés : JPG, JPEG, PNG ou PDF.<br />Poids maximal : 10 Mo (4 Mo pour un PDF).
+				</p>
 				<Info newClass="w-3 h-auto" />
 			</div>
 		</div>
@@ -178,6 +180,7 @@
 		gestion de l’offre.
 	</p>
 	<p class="text-center text-mention font-medium text-brown">
-		Le groupe Goûters Magiques traite les données recueillies sur la base de votre consentement pour gérer votre participation à ce Jeu.
+		Le groupe Goûters Magiques traite les données recueillies sur la base de votre consentement pour
+		gérer votre participation à ce Jeu.
 	</p>
 </div>
