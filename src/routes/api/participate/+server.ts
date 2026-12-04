@@ -43,7 +43,13 @@ export const POST: RequestHandler = async ({ request, url }) => {
 		}
 	});
 	if (verification.isBot) {
-		return json({ message: 'Accès refusé' }, { status: 403 });
+		return json(
+			{
+				message:
+					'La vérification de sécurité a échoué. Rechargez la page, désactivez votre bloqueur de publicité ou essayez un autre navigateur.'
+			},
+			{ status: 403 }
+		);
 	}
 
 	// 2. Jeu ouvert ? (la préprod accepte les participations à toute date, pour les tests)
