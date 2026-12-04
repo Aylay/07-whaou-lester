@@ -35,7 +35,7 @@
 	et remportez votre
 </p>
 <p
-	class="text-stroke-outside-6 mt-2 text-center font-sirenia text-h1m text-brown uppercase max-lg:mb-4 lg:text-h1"
+	class="text-stroke-outside-6 mt-2 text-center font-sirenia text-h1m text-brown uppercase mb-4 lg:text-h1"
 >
 	livret de recettes gourmandes
 </p>

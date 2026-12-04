@@ -8,8 +8,8 @@
 	let screenHeight = $state(0);
 
 	onMount(() => {
-		// Initialisation
 		screenHeight = window.innerHeight;
+		console.log(screenHeight)
 	});
 </script>
 
@@ -17,10 +17,10 @@
 	<div class="bigContainer flex gap-6">
 		<p class="flex-2">&nbsp;</p>
 		<p class="flex-2">&nbsp;</p>
-		{#if screenHeight > 720}
+		{#if screenHeight > 850}
 			<div class="relative flex-2">
 				<img src="/img/girafe1.webp" alt="girage" class="h-auto w-full" />
-				<Balloon newClass="rotate-[-29.37deg] w-[27.3%] right-[10%] bottom-[17%] absolute" />
+				<Balloon newClass="rotate-[-29.37deg] w-[27.3%] right-[10%] bottom-[30%] absolute" />
 			</div>
 		{:else}
 			<p class="flex-2">&nbsp;</p>
@@ -32,7 +32,7 @@
 	<div class="bigContainer flex gap-6">
 		<div class="relative flex-2">
 			<img src="/img/crepes2.webp" alt="pancake" class="h-auto w-full" />
-			<Plane newClass="rotate-[14.31deg] w-[36.5%] right-[10%] -bottom-[18%] absolute" />
+			<Plane newClass="rotate-[14.31deg] w-[36.5%] right-[10%] -bottom-[12%] absolute" />
 		</div>
 		<p class="flex-2">&nbsp;</p>
 		<div class="relative flex-2">

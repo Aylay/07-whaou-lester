@@ -21,7 +21,6 @@
 					email: 'lattali@beavers-agency.fr',
 					eanCode: '3255290254085',
 					receiptFile: null,
-					rgpd: true,
 					acceptReglement: true,
 					age: true
 				}
@@ -32,7 +31,6 @@
 					email: '',
 					eanCode: '',
 					receiptFile: null,
-					rgpd: false,
 					acceptReglement: false,
 					age: false
 				}
@@ -57,7 +55,6 @@
 			data.append('lastName', formData.lastName);
 			data.append('email', formData.email);
 			data.append('eanCode', formData.eanCode);
-			data.append('rgpd', String(formData.rgpd));
 			data.append('acceptReglement', String(formData.acceptReglement));
 			data.append('age', String(formData.age));
 
@@ -144,10 +141,6 @@
 		</div>
 
 		<div class="flex flex-col gap-1">
-			<CheckboxField name="rgpd" bind:checked={formData.rgpd} error={errors.rgpd}>
-				J’accepte que mes données soient recueillies et conservées pour gérer ma participation au
-				Jeu**.
-			</CheckboxField>
 			<CheckboxField
 				name="acceptReglement"
 				bind:checked={formData.acceptReglement}
@@ -180,7 +173,6 @@
 		gestion de l’offre.
 	</p>
 	<p class="text-center text-mention font-medium text-brown">
-		Le groupe Goûters Magiques traite les données recueillies sur la base de votre consentement pour
-		gérer votre participation à ce Jeu.
+		Vos données personnelles sont collectées par le groupe Goûters Magiques afin de gérer votre participation au Jeu. Pour en savoir plus sur les traitements réalisés, vos droits et les durées de conservation applicables, consultez l'article 7 du règlement.
 	</p>
 </div>
