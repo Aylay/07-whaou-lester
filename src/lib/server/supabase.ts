@@ -16,6 +16,7 @@ export interface Participation {
 	ean_code: string;
 	proof_key: string;
 	proof_url: string;
+	bot_suspect?: boolean;
 }
 
 let client: ReturnType<typeof createClient> | null = null;
