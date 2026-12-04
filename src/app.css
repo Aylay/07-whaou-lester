@@ -103,8 +103,9 @@
 
 	.bg-specific-brown {
 		@apply relative inline-block text-center font-sirenia;
-		background: transparent url('/img/bg/center.svg') repeat-x center;
-		background-size: auto 100%;
+		/* Une seule forme étirée : en motif répété, les raccords laissaient des fines lignes claires */
+		background: transparent url('/img/bg/center.svg') no-repeat center;
+		background-size: 100% 100%;
 	}
 	.bg-specific-brown::before,
 	.bg-specific-brown::after {
@@ -113,12 +114,12 @@
 		background-repeat: no-repeat;
 	}
 	.bg-specific-brown::before {
-		@apply left-[calc(-20px+1px)] -z-10;
+		@apply left-[calc(-20px+2px)] -z-10;
 		background-image: url('/img/bg/before.svg');
 		background-position: center left;
 	}
 	.bg-specific-brown::after {
-		@apply right-[calc(-20px+1px)] -z-10;
+		@apply right-[calc(-20px+2px)] -z-10;
 		background-image: url('/img/bg/after.svg');
 		background-position: center right;
 	}

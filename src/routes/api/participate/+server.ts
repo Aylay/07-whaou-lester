@@ -34,7 +34,9 @@ function text(form: FormData, key: string, max = 100): string {
 }
 
 export const POST: RequestHandler = async ({ request, url }) => {
-	// 1. Anti-bot
+	// 1. Anti-bot : on ne bloque pas, on marque. Certains réseaux (entreprises, bloqueurs)
+	// empêchent la vérification de tourner chez de vrais participants : leur participation
+	// est enregistrée avec bot_suspect = true, à vérifier avant le tirage.
 	// Mode Basic (gratuit). Les en-têtes sont passés explicitement : on n'est pas sur Next.js.
 	const verification = await checkBotId({
 		advancedOptions: {
@@ -42,14 +44,9 @@ export const POST: RequestHandler = async ({ request, url }) => {
 			headers: Object.fromEntries(request.headers)
 		}
 	});
-	if (verification.isBot) {
-		return json(
-			{
-				message:
-					'La vérification de sécurité a échoué. Rechargez la page, désactivez votre bloqueur de publicité ou essayez un autre navigateur.'
-			},
-			{ status: 403 }
-		);
+	const botSuspect = verification.isBot;
+	if (botSuspect) {
+		console.warn('⚠️ BotID : participation marquée à vérifier', request.headers.get('user-agent'));
 	}
 
 	// 2. Jeu ouvert ? (la préprod accepte les participations à toute date, pour les tests)
@@ -106,7 +103,8 @@ export const POST: RequestHandler = async ({ request, url }) => {
 			email,
 			ean_code: eanCode,
 			proof_key: proofKey,
-			proof_url: publicUrl(proofKey)
+			proof_url: publicUrl(proofKey),
+			...(botSuspect ? { bot_suspect: true } : {})
 		} as never)
 		.select('id')
 		.single();

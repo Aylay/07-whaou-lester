@@ -26,7 +26,7 @@
 		d'une valeur de
 	</p>
 	<p
-		class="bg-specific-brown py-1 text-h4m before:left-[calc(-8px+1px)] before:w-2 after:right-[calc(-8px+1px)] after:w-2 lg:text-h4"
+		class="bg-specific-brown py-1 text-h4m before:left-[calc(-8px+2px)] before:w-2 after:right-[calc(-8px+2px)] after:w-2 lg:text-h4"
 	>
 		1000€*
 	</p>

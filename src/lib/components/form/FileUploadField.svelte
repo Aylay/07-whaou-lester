@@ -1,10 +1,11 @@
 <script lang="ts">
+	import { validationService } from '$lib/services/validation.service';
+
 	let {
 		name,
 		value = $bindable(null),
 		error = '',
 		accept = 'image/jpeg,image/jpg,image/png,application/pdf',
-		maxSize = 4 * 1024 * 1024,
 		disabled = false,
 		buttonText = 'Parcourir',
 		placeholder = "Télécharger la preuve d'achat"
@@ -13,7 +14,6 @@
 		value?: File | null;
 		error?: string;
 		accept?: string;
-		maxSize?: number;
 		disabled?: boolean;
 		buttonText?: string;
 		placeholder?: string;
@@ -37,10 +37,12 @@
 			return;
 		}
 
-		// Vérification de la taille
-		if (file.size > maxSize) {
-			const maxSizeMB = Math.round(maxSize / (1024 * 1024));
-			localError = `Le fichier est trop volumineux. Taille maximale : ${maxSizeMB}MB`;
+		// Vérification de la taille : 10 Mo pour une image (réduite avant l'envoi), 4 Mo pour un PDF
+		if (!validationService.isValidFileSize(file)) {
+			localError =
+				file.type === 'application/pdf'
+					? 'Le PDF ne doit pas dépasser 4 Mo'
+					: "L'image ne doit pas dépasser 10 Mo";
 			value = null;
 			return;
 		}
@@ -72,7 +74,8 @@
 
 <div>
 	<div
-		class="relative flex items-center gap-0 overflow-hidden rounded-[1.4rem] border-2 bg-white transition-all {error
+		class="relative flex items-center gap-0 overflow-hidden rounded-[1.4rem] border-2 bg-white transition-all {error ||
+		localError
 			? 'border-red'
 			: 'border-white'}"
 	>
@@ -131,7 +134,7 @@
 		{/if}
 	</div>
 
-	{#if localError}
-		<p class="mt-1 text-left text-mention text-red">{localError}</p>
+	{#if localError || error}
+		<p class="mt-1 text-left text-mention text-red">{localError || error}</p>
 	{/if}
 </div>

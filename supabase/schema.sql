@@ -32,3 +32,6 @@ alter table public.participations enable row level security;
 -- Droits du serveur (clé secret = rôle service_role). Les projets Supabase récents ne les donnent
 -- plus automatiquement aux nouvelles tables.
 grant select, insert, delete on public.participations to service_role;
+
+-- Participations que la vérification anti-robot (BotID) n'a pas pu confirmer : enregistrées, à vérifier.
+alter table public.participations add column if not exists bot_suspect boolean not null default false;

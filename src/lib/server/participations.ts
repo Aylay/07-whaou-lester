@@ -67,7 +67,17 @@ function csvCell(value: string | number): string {
 
 /** CSV au format Excel FR : séparateur « ; », UTF-8 avec BOM, heure de Paris. */
 export function toCsv(rows: Participation[]): string {
-	const header = ['ID', 'Date', 'Heure', 'Nom', 'Prénom', 'Email', 'Code EAN', "Preuve d'achat"];
+	const header = [
+		'ID',
+		'Date',
+		'Heure',
+		'Nom',
+		'Prénom',
+		'Email',
+		'Code EAN',
+		"Preuve d'achat",
+		'Anti-robot'
+	];
 	const lines = rows.map((r) => {
 		const at = DateTime.fromISO(r.created_at).setZone(GAME_ZONE);
 		return [
@@ -78,7 +88,8 @@ export function toCsv(rows: Participation[]): string {
 			r.first_name,
 			r.email,
 			r.ean_code,
-			r.proof_url
+			r.proof_url,
+			r.bot_suspect ? 'À vérifier' : ''
 		]
 			.map(csvCell)
 			.join(';');

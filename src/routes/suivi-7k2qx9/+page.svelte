@@ -124,6 +124,7 @@
 								<th class="p-2">Email</th>
 								<th class="p-2">EAN</th>
 								<th class="p-2">Preuve</th>
+								<th class="p-2">Anti-robot</th>
 								{#if data.canDelete}<th class="p-2"></th>{/if}
 							</tr>
 						</thead>
@@ -139,6 +140,10 @@
 										<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- URL externe du stockage -->
 										<a href={row.proof_url} target="_blank" rel="noopener" class="underline">Voir</a
 										>
+									</td>
+									<td class="p-2 whitespace-nowrap">
+										{#if row.bot_suspect}<span class="font-extrabold text-red">À vérifier</span
+											>{/if}
 									</td>
 									{#if data.canDelete}
 										<td class="p-2">
