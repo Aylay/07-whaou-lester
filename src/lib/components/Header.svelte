@@ -16,7 +16,9 @@
 	});
 </script>
 
-<header class="sticky top-0 z-50 bg-brown pt-6 lg:flex lg:items-start lg:justify-center lg:gap-37 lg:pt-12">
+<header
+	class="sticky top-0 z-50 bg-brown pt-6 lg:flex lg:items-start lg:justify-center lg:gap-37 lg:pt-12"
+>
 	{#if isMobile}
 		<div class="flex justify-between px-6">
 			<LeSter newClass="w-25 h-auto relative z-10" />

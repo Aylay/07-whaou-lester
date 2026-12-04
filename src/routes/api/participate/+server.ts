@@ -64,7 +64,7 @@ export const POST: RequestHandler = async ({ request, url }) => {
 	const email = text(form, 'email', 254).toLowerCase();
 	const eanCode = text(form, 'eanCode', 20);
 	const file = form.get('receiptFile');
-	const accepted = ['rgpd', 'acceptReglement', 'age'].every((k) => form.get(k) === 'true');
+	const accepted = ['acceptReglement', 'age'].every((k) => form.get(k) === 'true');
 
 	if (firstName.length < 2 || lastName.length < 2) {
 		return json({ message: 'Nom et prénom obligatoires' }, { status: 400 });

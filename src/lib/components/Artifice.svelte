@@ -9,7 +9,7 @@
 
 	onMount(() => {
 		screenHeight = window.innerHeight;
-		console.log(screenHeight)
+		console.log(screenHeight);
 	});
 </script>
 

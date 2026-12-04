@@ -47,12 +47,6 @@ export const validationService = {
 					: "L'image ne doit pas dépasser 10 Mo";
 		}
 
-		// RGPD
-		if (!data.rgpd) {
-			errors.rgpd =
-				'Vous devez accepter que vos données puissent être recueillies et conservées pour participer au jeu';
-		}
-
 		// Règlement (obligatoire)
 		if (!data.acceptReglement) {
 			errors.acceptReglement = 'Vous devez accepter le règlement du jeu';

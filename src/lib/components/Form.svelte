@@ -173,6 +173,8 @@
 		gestion de l’offre.
 	</p>
 	<p class="text-center text-mention font-medium text-brown">
-		Vos données personnelles sont collectées par le groupe Goûters Magiques afin de gérer votre participation au Jeu. Pour en savoir plus sur les traitements réalisés, vos droits et les durées de conservation applicables, consultez l'article 7 du règlement.
+		Vos données personnelles sont collectées par le groupe Goûters Magiques afin de gérer votre
+		participation au Jeu. Pour en savoir plus sur les traitements réalisés, vos droits et les durées
+		de conservation applicables, consultez l'article 7 du règlement.
 	</p>
 </div>

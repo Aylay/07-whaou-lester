@@ -6,7 +6,6 @@ export interface FormData {
 	email: string;
 	eanCode: string;
 	receiptFile: File | null;
-	rgpd: boolean;
 	acceptReglement: boolean;
 	age: boolean;
 }
@@ -17,7 +16,6 @@ export interface FormErrors {
 	email?: string;
 	eanCode?: string;
 	receiptFile?: string;
-	rgpd?: string;
 	acceptReglement?: string;
 	age?: string;
 	global?: string;
