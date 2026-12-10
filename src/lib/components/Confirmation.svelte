@@ -21,7 +21,8 @@
 	>
 </div>
 <p class="mt-5 mb-2.5 text-center text-mention font-medium lg:text-p">
-	N'oubliez pas de télécharger et d'imprimer <br />votre livret de recettes gourmandes <br />en cliquant sur le lien ci-dessous.
+	N'oubliez pas de télécharger et d'imprimer <br />votre livret de recettes gourmandes <br />en
+	cliquant sur le lien ci-dessous.
 </p>
 <p class="text-center">
 	<a href={asset('/livret-chandeleur.pdf')} download class="cta livret block"

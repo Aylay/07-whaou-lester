@@ -22,7 +22,7 @@
 		<div class="flex flex-col gap-12 pt-12">
 			<div>
 				<h2 class="pb-3 font-coffee text-h7m tracking-[1px] text-yellow uppercase lg:text-h7">
-					1 - Informations légales
+					1 – Informations générales
 				</h2>
 				<div class="flex flex-col gap-2">
 					<p class="text-p">
@@ -43,13 +43,12 @@
 			</div>
 			<div>
 				<h2 class="pb-3 font-coffee text-h7m tracking-[1px] text-yellow uppercase lg:text-h7">
-					2 - Données collectées
+					2 – Données collectées
 				</h2>
 				<div class="flex flex-col gap-2">
 					<p class="text-p">
 						Les données personnelles collectées pour le Jeu :<br />
-						Pour les participants : « Nom » ; « Prénom » ; « Adresse email »<br />
-						Pour les gagnants : « Nom » ; « Prénom » ; « Adresse email » ; « Adresse postale »
+						Pour les participants et les gagnants : « Nom » ; « Prénom » ; « Adresse email »
 					</p>
 					<p class="text-p">
 						Ces données concernent votre identité, vos coordonnées, pour répondre à vos demandes, et
@@ -154,7 +153,7 @@
 						seules fins d’organisation et d’administration du Jeu.
 					</p>
 					<p class="text-p">
-						Ces données seront conservées uniquement pendant 1 an à compter de la fin du Jeu pour
+						Ces données seront conservées uniquement pendant 6 mois à compter de la fin du Jeu pour
 						les seuls besoins du Jeu et ne seront pas utilisées à d’autres fins.
 					</p>
 					<p class="text-p">
@@ -180,13 +179,21 @@
 				<div class="flex flex-col gap-2">
 					<p class="text-p">
 						Selon la finalité pour laquelle vos données personnelles sont utilisées, la base
-						juridique sur laquelle repose le traitement peut être :<br />
-						le consentement ;<br />
-						l’intérêt légitime de l’Editeur qui peut consister en :<br />
-						la prévention de la fraude,<br />
-						la sécurisation des outils (assurer la protection et la sécurité des données, veiller à ce
-						qu’ils fonctionnent correctement et soient améliorés en permanence)
+						juridique sur laquelle repose le traitement peut être :
 					</p>
+					<ul class="list-disc pl-6 text-p">
+						<li>le consentement ;</li>
+						<li>
+							l’intérêt légitime de l’Editeur qui peut consister en :
+							<ul class="list-disc pl-6">
+								<li>la prévention de la fraude,</li>
+								<li>
+									la sécurisation des outils (assurer la protection et la sécurité des données,
+									veiller à ce qu’ils fonctionnent correctement et soient améliorés en permanence).
+								</li>
+							</ul>
+						</li>
+					</ul>
 				</div>
 			</div>
 			<div>
@@ -238,13 +245,22 @@
 					</p>
 					<p class="text-p">
 						Le Jeu utilise des technologies permettant de suivre les visites (cookies, stockage
-						local, etc.). Ce suivi a pour vocation de :<br />
-						conserver la connexion d’un utilisateur ou d’une utilisatrice du Jeu dans le cadre d’un accès
-						sécurisé ;<br />
-						mesurer de manière anonyme l’audience à des fins exclusives de suivi de performances et d’amélioration
-						du Jeu ;<br />
-						mesurer l’impact et améliorer l’efficacité de campagnes publicitaires ou d’opérations commerciales
+						local, etc.). Ce suivi a pour vocation de :
 					</p>
+					<ul class="list-disc pl-6 text-p">
+						<li>
+							conserver la connexion d’un utilisateur ou d’une utilisatrice du Jeu dans le cadre
+							d’un accès sécurisé ;
+						</li>
+						<li>
+							mesurer de manière anonyme l’audience à des fins exclusives de suivi de performances
+							et d’amélioration du Jeu ;
+						</li>
+						<li>
+							mesurer l’impact et améliorer l’efficacité de campagnes publicitaires ou d’opérations
+							commerciales.
+						</li>
+					</ul>
 					<p class="text-p">
 						En dehors des fonctionnalités assurant le bon fonctionnement du Jeu ou son amélioration,
 						vous pouvez consentir ou non au suivi de vos visites et à l’utilisation de vos données
